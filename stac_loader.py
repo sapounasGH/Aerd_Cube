@@ -1,10 +1,12 @@
-from typing import List, Dict, Any, Optional, Iterator
+"""STAC data loader"""
+
+from typing import List, Dict, Optional
 from pystac_client import Client
 from pystac_client.item_search import ItemSearch
-from pystac import Item
 import odc.stac
 import xarray as xr
 import consts
+
 
 class StacLoader:
     def __init__(self, catalog_url: str = consts.CATALOG_URL) -> None:
@@ -17,7 +19,13 @@ class StacLoader:
             datetime=datetime
         )
     
-    def load(self, query: ItemSearch, bands: List[str], resolution: int = consts.DEFAULT_RESOLUTION, chunks: Optional[Dict[str, int]] = None) -> xr.Dataset:
+    def load(
+        self, 
+        query: ItemSearch, 
+        bands: List[str], 
+        resolution: int = 100, 
+        chunks: Optional[Dict[str, int]] = None
+    ) -> xr.Dataset:
         if chunks is None:
             chunks = consts.DEFAULT_CHUNKS
         

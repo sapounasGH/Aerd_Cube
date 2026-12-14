@@ -1,9 +1,9 @@
 .venv/
-
 .vscode/
-
 ideas.txt
-
-utils/
-
+cli_architecture_notes.txt
 __pycache__/
+.aerdcube
+output/
+*.nc
+*.tif
