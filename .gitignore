@@ -7,3 +7,5 @@ __pycache__/
 output/
 *.nc
 *.tif
+utils/
+utils/data_cube_utilities
